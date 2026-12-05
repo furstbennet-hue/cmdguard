@@ -1,0 +1,17 @@
+name: CmdGuard
+version: '${version}'
+main: de.cmdguard.CmdGuard
+api-version: '26.2'
+description: Versteckt und sperrt Befehle fuer normale Spieler (kein OP)
+commands:
+  cmdguard:
+    description: CmdGuard verwalten
+    usage: /cmdguard reload
+    permission: cmdguard.admin
+permissions:
+  cmdguard.admin:
+    description: Darf /cmdguard reload nutzen
+    default: op
+  cmdguard.bypass:
+    description: Sieht und nutzt alle Befehle (zusaetzlich zu OP)
+    default: false

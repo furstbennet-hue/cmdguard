@@ -1,0 +1,64 @@
+# ======================================================================
+#  CmdGuard - config.yml
+#  Gilt NUR fuer Spieler ohne OP. OPs (z.B. Admins/Mods aus SMPCore) sehen
+#  und nutzen weiterhin alles. Nach Aenderungen: /cmdguard reload
+# ======================================================================
+
+# BLACKLIST = nur die Befehle in "banned-commands" sind gesperrt und unsichtbar
+# WHITELIST = NUR die Befehle in "allowed-commands" sind sichtbar und nutzbar
+mode: BLACKLIST
+
+# OPs sehen/nutzen immer alles
+op-bypass: true
+# Zusaetzlich: wer diese Permission hat, ist ebenfalls ausgenommen (z.B. fuer Helfer ohne OP)
+bypass-permission: "cmdguard.bypass"
+
+# Befehle mit Plugin-Namen davor (z.B. /bukkit:plugins, /essentials:home) verraten deine Plugins.
+hide-namespaced-commands: true          # nicht in der Tab-Liste anzeigen
+block-namespaced-commands: true         # Ausfuehren verhindern
+
+# ----------------------------------------------------------------------
+# BLACKLIST-Modus: gesperrte Befehle (ohne "/", Gross/Klein egal)
+# Diese Befehle koennen normale Spieler weder sehen noch ausfuehren.
+# Ein * am Ende ist ein Platzhalter, z.B. "we*" sperrt we, worldedit, wecui ...
+# Neue Befehle einfach untereinander ergaenzen.
+# ----------------------------------------------------------------------
+banned-commands:
+  - plugins
+  - pl
+  - version
+  - ver
+  - about
+  - icanhasbukkit
+  - help
+  - "?"
+  # Beispiele:
+  # - tps
+  # - spark
+  # - me
+
+# ----------------------------------------------------------------------
+# WHITELIST-Modus: einzig erlaubte Befehle (ohne "/")
+# Nur relevant, wenn mode: WHITELIST
+# ----------------------------------------------------------------------
+allowed-commands:
+  - msg
+  - tell
+  - w
+  - r
+  - team
+  - invite
+  - claimchunk
+  - unclaimchunk
+  - claims
+
+# Versuche gesperrter Befehle in der Konsole protokollieren ("Steve hat /pl versucht")
+log-attempts: true
+
+messages:
+  # Was ein Spieler sieht, der einen gesperrten Befehl tippt.
+  # Absichtlich wie bei einem unbekannten Befehl, damit nicht auffaellt, dass es ihn gibt.
+  blocked: "<red>Unknown command."
+  no-permission: "<red>Keine Berechtigung."
+  reloaded: "<green>CmdGuard neu geladen."
+  usage: "<gray>/cmdguard reload"
